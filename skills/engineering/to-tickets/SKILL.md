@@ -83,7 +83,7 @@ Issue 跟踪器和分类标签词汇表应已提供给你——如果没有，�
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
 父 issue 的标题，后接其在跟踪器上的引用。
 

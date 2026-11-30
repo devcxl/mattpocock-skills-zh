@@ -18,9 +18,12 @@ ADR 存放在 `docs/adr/` 目录，使用顺序编号：`0001-slug.md`、`0002-s
 
 仅当这些章节能提供真正价值时才包含它们。大多数 ADR 不需要它们。
 
-- **Status** frontmatter（`proposed | accepted | deprecated | superseded by ADR-NNNN`）——当决策被重新审视时有用
 - **Considered Options**（考虑的选项）——仅当被否决的替代方案值得记住时
 - **Consequences**（后果）——仅当非显而易见的下游影响需要指出时
+
+## 决策发生变化时
+
+代码说明应用程序的行为，并始终是这方面的事实来源。ADR 补充的是原因。当代码不再遵循某份 ADR 时，为新决策撰写一份 ADR，在其“考虑的选项”中列出旧方案（“我们曾这样做，后来因为……而放弃”），然后删除旧 ADR。Git 会保留历史记录。未达到下方标准的 ADR 也应删除。
 
 ## 编号
 

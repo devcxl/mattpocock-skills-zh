@@ -1,5 +1,19 @@
 # mattpocock-skills
 
+## 1.3.8
+
+### Patch Changes
+
+- `domain-modeling` 现在说明代码演进后 ADR 应如何处理：代码仍是应用行为的事实来源；如果要推翻某项决定，则新建一份 ADR，注明被放弃的方案，并删除旧 ADR。可选的 Status 字段已移除，因为它会过时（[#822](https://github.com/mattpocock/skills/issues/822)）。感谢 @iKon85。
+
+- `implement` 现在会在调用 `code-review` 前提交代码，而 `code-review` 只会对比已提交的变更。审查修复则会作为后续提交。
+
+- `perfect-docs` 现在要求每种使用模式都提供快速入门，首先将其放入导航中，并采用 Guide 的形式。
+
+- 新增 `perfect-docs`，这是一个仍在开发中的、由模型调用的 skill，旨在为任意语言和文档工具下的库文档站点定义目标状态。Learn、Guides 和 Reference 各自负责一种事实；Learn 按学习图谱的顺序讲解概念，并以问题为先展开内容；Reference 由人工编写，每个公开导出项对应一个条目；自动化检查则覆盖代码示例、导出项覆盖率、交叉链接、链接和重定向。
+
+- `setup-matt-pocock-skills` 的 GitHub frontier 查询现在会通过 API 读取 map 的子 issue，而不再使用 `gh issue list`；该命令无法按 map 筛选，且最多只返回 30 个 issue（[#1490](https://github.com/mattpocock/skills/issues/1490)）。感谢 @mfroembgen。
+
 ## 1.3.7
 
 ### Patch Changes

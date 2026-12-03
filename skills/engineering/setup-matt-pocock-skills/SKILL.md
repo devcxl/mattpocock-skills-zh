@@ -101,6 +101,8 @@ GitHub 或 GitLab 跟踪器必须对应一个可访问的仓库。如果用户�
 [one-line summary of layout — "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
 
+在 GitLab 上，请在 `### Issue tracker` 摘要末尾加上：「使用 `pr` 技能撰写合并请求（MR）描述。」
+
 只有当 `triage` 已安装且 B 节执行过时，才包含 `### Triage labels` 子块并写 `docs/agents/triage-labels.md`。否则两者都省略。
 
 如果 B 节在 GitHub 或 GitLab 上执行过，请创建跟踪器中尚不存在的每个已配置标签（`gh label create` / `glab label create`）。
@@ -117,4 +119,4 @@ GitHub 或 GitLab 跟踪器必须对应一个可访问的仓库。如果用户�
 
 ### 5. 完成
 
-告诉用户设置已完成，以及哪些工程技能现在会读取这些文件。提及他们之后可以直接编辑 `docs/agents/*.md`——只有想切换 issue 跟踪器或从头重来时才需要重跑本技能。
+告诉用户设置已完成。提及他们之后可以直接编辑 `docs/agents/*.md`——只有想切换 issue 跟踪器或从头重来时才需要重跑本技能。

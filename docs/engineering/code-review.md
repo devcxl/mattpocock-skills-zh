@@ -1,6 +1,6 @@
 ## 它的作用
 
-`code-review` 沿着两条轴审查 `HEAD` 与你指定的固定点（一个提交、一个分支、一个标签、`main`、`HEAD~5`）之间的 diff。**标准（Standards）** 追问代码是否符合本仓库的写法。**Spec** 追问代码是否做到了发起它的 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的事。每条轴在各自的[子代理（subagent）](https://www.aihero.dev/ai-coding-dictionary/subagent)中运行，彼此看不到对方的推理。
+`code-review` 沿着两条轴审查你的工作树与指定固定点（一个提交、一个分支、一个标签、`main`、`HEAD~5`）之间的 diff。**标准（Standards）** 追问代码是否符合本仓库的写法。**Spec** 追问代码是否做到了发起它的 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的事。每条轴在各自的[子代理（subagent）](https://www.aihero.dev/ai-coding-dictionary/subagent)中运行，彼此看不到对方的推理。
 
 两条轴永远不会被合并，也永远不会被重新排序。报告以每条轴*各自*最严重的问题收尾，拒绝在它们之间评出一个总冠军，因为一个变更可能过了一条轴、挂了另一条：实现了错误的东西却遵守了每一条约定的代码，能过标准、挂 spec；完全按 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) 要求做、却破坏了仓库约定的代码则相反。混合裁决会让通过的那条轴掩盖挂掉的那条。
 
@@ -80,7 +80,7 @@ Spec 轴需要一个存在且可找到的 spec。它按这个顺序查找：
 
 **它会审查我未提交的工作吗？**
 
-不会。它 diff `<fixed-point>...HEAD`，三点式，从合并基点（merge-base）量起，排除暂存区和工作树中的变更。如果 `implement` 没有做过中间提交，即将被提交的工作对审查来说是不可见的。先提交，再审查，然后 amend 或加一个 fixup。
+会。它会审查从与你指定固定点的合并基点以来的所有内容：commit、暂存和未暂存的变更，以及 Git 不会忽略的新文件。工作树中无关的编辑也会被审查，所以请先把它们 stash 起来。
 
 ## 怎样算成功
 

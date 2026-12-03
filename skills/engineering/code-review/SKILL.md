@@ -5,7 +5,7 @@ description: 从固定点（commit、branch、tag 或 merge-base）开始，沿�
 
 # 审查
 
-对 `HEAD` 与用户指定的固定点之间的 diff 进行双轴审查：
+从用户指定的固定点开始，对之后的变更进行双轴审查：
 
 - **规范**——代码是否符合本仓库文档化的编码规范？
 - **规格**——代码是否忠实地实现了原始 issue / PRD / 规格？
@@ -20,7 +20,7 @@ Issue 跟踪器应该已经提供给你了。如果没有，请告诉用户运�
 
 用户说的任何东西都可以作为固定点——commit SHA、分支名、tag、`main`、`HEAD~5` 等等。不要随意发挥，直接传入即可。如果用户没有指定，则询问："以什么为基准进行审查——一个分支、一个 commit、还是 `main`？" 没有得到答案之前不要继续。
 
-捕获 diff 命令：`git diff <fixed-point>...HEAD`（三个点，这样比较的是 merge-base）。同时通过 `git log <fixed-point>..HEAD --oneline` 记录 commit 列表。
+diff 是 `git diff --merge-base <fixed-point>` 加上未跟踪文件（`git ls-files --others --exclude-standard`）。通过 `git log <fixed-point>..HEAD --oneline` 列出 commit。
 
 在继续之前，确认固定点能解析（`git rev-parse <fixed-point>`）且 diff 非空。错误的引用或空的 diff 应该在此处失败——不应该让两个并行子 agent 来处理。
 
@@ -63,13 +63,13 @@ Issue 跟踪器应该已经提供给你了。如果没有，请告诉用户运�
 
 **规范子 agent prompt**——包含：
 
-- 完整的 diff 命令和 commit 列表。
+- 两条 diff 命令和 commit 列表。
 - 你在步骤 3 中找到的规范来源文件列表，**加上步骤 3 中的气味基线**（完整粘贴——子 agent 没有其他途径获取它）。
 - 任务简述："报告——按文件/hunk 列出——(a) diff 中每一处违反文档化规范的地方：引用规范（文件 + 规则）；以及 (b) 你发现的任何基线气味：命名并引用 hunk。区分硬性违规和判断性差异——文档化规范的违规可以是硬性的，但基线气味始终是判断性问题，且已文档化的仓库标准覆盖基线。跳过工具已强制执行的内容。400 字以内。"
 
 **规格子 agent prompt**——包含：
 
-- diff 命令和 commit 列表。
+- 两条 diff 命令和 commit 列表。
 - 规格文件的路径或获取到的内容。
 - 任务简述："报告：(a) 规格要求但缺失或不完整的需求；(b) diff 中存在但规格未要求的行为（范围蔓延）；(c) 看起来已实现但实现可能错误的需求。每一项都引用规格原文。400 字以内。"
 

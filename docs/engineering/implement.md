@@ -60,11 +60,9 @@
 
 没有内置。它直接提交到当前分支，这被好几个人觉得太急：代码在他们有机会验证能跑之前就落地了。没有配置开关，也没有 PR 模式。人们在调用时覆盖（"commit 到一个分支并开一个 PR"），或者编辑他们那份本地副本。当 agent 确实要写 PR 时，[pr](https://aihero.dev/skills-pr) 负责塑造它的 body。
 
-**`code-review` 说看不到我的变更。**
+**我能让本次运行跳过 review 吗？**
 
-`code-review` 审查 `git diff <fixed-point>...HEAD`，这会排除暂存区和工作树中的变更。`implement` 在提交前跑它，所以除非已经有中间 commit，那个 diff 里没有东西可审。多人都报告过这一点，两侧都未修复。先 commit，再对照你 fork 出来的基点去审。
-
-另外，有些人刻意根本不想要运行内的 review，因为一个 agent 审查它刚写的代码会偏向自己的解法。在一次新会话里对着一个固定点跑 [code-review](https://aihero.dev/skills-code-review) 是一个合法的替代方案，这也是那个技能把两条轴放在独立 sub-agent 里跑的原因。
+可以。有些人不想在运行内做 review，因为审查自己刚写的代码时，agent 会偏向自己的解法。在全新的会话里对着一个固定点运行 [code-review](https://aihero.dev/skills-code-review) 是一种合理的替代方案。这个偏差也是该技能将两条审查轴放在不同 sub-agent 中运行的原因。
 
 **一个 ticket 烧了 150k token。我用错了吗？**
 

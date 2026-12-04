@@ -1,5 +1,17 @@
 # mattpocock-skills
 
+## 1.3.9
+
+### Patch Changes
+
+- `code-review` 现在也会审查未提交的工作：暂存的变更、未暂存的变更和新文件。感谢 @sorcerai。
+
+- `implement-spec` 现在会在将 PR 标记为 ready 之前，先在 PR 上评论 code review 的报告。感谢 @palonsorodriguez。
+
+- `setup-matt-pocock-skills` 不再以列出哪些技能会读取配置文件作为结尾。Agent 之前会猜测这个列表。感谢 @mrclrchtr。
+
+- `setup-matt-pocock-skills` 现在会告诉 GitLab 仓库中的 agent 使用 `pr` 技能撰写合并请求描述。感谢 @CVogel。
+
 ## 1.3.8
 
 ### Patch Changes

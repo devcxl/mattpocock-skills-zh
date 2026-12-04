@@ -29,7 +29,7 @@
 2. 用 [tdd](https://aihero.dev/skills-tdd) 构建自己的 ticket，一次一个红-绿切片，
 3. 在报告完成之前，把集成分支的顶部合并进自己的分支，这样落地它就是一个 fast-forward。
 
-是否开 PR 完全由跟踪器决定。如果你的跟踪器通过 PR 关闭工作，或者你主动要求，draft PR 会在第一次合并后打开。最后会在 PR 上评论 code review 的报告，并将其标记为 ready。否则，运行会停在集成分支上，每张 ticket 都按跟踪器关闭工作的方式解决——这在本地 markdown 跟踪器上完全离线可用。
+是否开 PR 完全由跟踪器决定。如果你的跟踪器通过 PR 关闭工作，或者你主动要求，draft PR 会在第一次合并后打开。最后会先重写 PR 正文，再在 PR 上评论 code review 的报告，并将其标记为 ready。否则，运行会停在集成分支上，每张 ticket 都按跟踪器关闭工作的方式解决——这在本地 markdown 跟踪器上完全离线可用。
 
 实施者通过[上下文指针](https://www.aihero.dev/ai-coding-dictionary/context-pointer)（spec、ticket、共享的探查笔记、更早的 commit）与编排者通信，而不是粘贴摘要，这既让每个 subagent 的 prompt 保持小，也让编排者的窗口留给图本身。
 

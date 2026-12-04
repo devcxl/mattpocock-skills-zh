@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | **Issue 追踪器** | 与你 `git remote` 匹配的那个 | 总是：这是那个真正的选择 |
 | **Triage 标签** | 保留五个规范名（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`） | 仅当 `triage` 技能已安装 |
-| **领域文档** | 单上下文：根目录一份 `GLOSSARY.md` 加 `docs/adr/` | 仅当它嗅到 monorepo 信号，并且那时它提议一份多上下文的 `GLOSSARY-MAP.md` |
+| **领域文档** | 单上下文：根目录一份 `GLOSSARY.md` 加 `docs/adr/` | 仅当它发现多个限界上下文时，才提议多上下文的 `GLOSSARY-MAP.md` |
 
 追踪器选项：
 

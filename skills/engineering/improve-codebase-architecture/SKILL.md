@@ -61,9 +61,9 @@ disable-model-invocation: true
 
 ### 3. 盘问循环
 
-一旦用户选中一个候选方案，调用 Skill 工具并传入 "grilling" 与他们一起遍历决策树——约束条件、依赖关系、deepened module 的形状、seam 背后是什么、哪些测试能够存活。
+一旦用户选中一个候选方案，分别调用 Skill 工具并传入 "grilling" 和 "domain-modeling"，与他们一起遍历决策树：约束条件、依赖关系、deepened module 的形状、seam 背后是什么、哪些测试能够存活。
 
-副作用在决策明确时即时产生——调用 Skill 工具并传入 "domain-modeling" 以保持领域模型的最新状态：
+副作用在决策逐渐明确时就地发生：
 
 - **将一个 deepened module 命名为 `GLOSSARY.md` 中不存在的概念？** 将该术语添加到 `GLOSSARY.md`。如果文件不存在，延迟创建。
 - **在对话过程中澄清了一个模糊的术语？** 立即更新 `GLOSSARY.md`。

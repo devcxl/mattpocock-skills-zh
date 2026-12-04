@@ -37,6 +37,6 @@ disable-model-invocation: true
 
 7. 所有 ticket 完成后，对集成分支调用 Skill 工具并传入 `code-review`。用一个全新的**实施者子智能体**一次性修复 code review 提出的全部问题。
 
-8. 如果存在 draft PR，在 PR 上评论 code review 的报告，然后将它标记为 ready for review。否则，按 issue 跟踪器关闭工作的方式逐张解决 ticket，并报告集成分支。
+8. 如果存在 draft PR，先重写其正文（保留用于关闭 issue 的引用），再在 PR 上评论 code review 的报告，并将它标记为 ready for review。否则，按 issue 跟踪器关闭工作的方式逐张解决 ticket，并报告集成分支。
 
 9. 清理所有**实施者子智能体**的 worktree。

@@ -32,13 +32,13 @@
 
 一次运行分五步，按顺序：
 
-1. 读 ticket 或 spec，拆解出接缝。
+1. 读 ticket 及其 spec（如果有），拆解出接缝。
 2. 在预先约定的接缝处驱动 [tdd](https://aihero.dev/skills-tdd)，一次一片红绿切片。
 3. 频繁类型检查，过程中跑单个测试文件。
 4. 在最后跑一次完整测试套件。
 5. 跑 [code-review](https://aihero.dev/skills-code-review)，然后提交到当前分支。
 
-一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 tickets 是穿透式（tracer-bullet）的垂直切片，每片都恰好适配一次全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，所以预期的节奏是：清空上下文，跑一个 ticket，提交，再清空。每张 ticket 都自成一体，因此可以丢弃上一张 ticket 的上下文。
+一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 tickets 是穿透式（tracer-bullet）的垂直切片，每片都恰好适配一次全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，所以预期的节奏是：清空上下文，跑一个 ticket，提交，再清空。每次运行只需要它的 ticket 和 spec，因此可以丢弃上一张 ticket 的上下文。
 
 ## 预先约定的接缝
 
@@ -70,7 +70,7 @@
 
 **`/implement #2` 在一次新会话里跑去处理完全不相关的东西。**
 
-agent 曾会把 `#2` 解析成上下文中的另一份编号列表，例如 todo 文件或清单，而不是配置好的追踪器。现在 `implement` 会从 issue 跟踪器获取传入的引用，并在开始前说明 ticket 标题；引用含糊时会先询问。确认标题是你要处理的 ticket；提供 issue URL 或 `owner/repo#2` 可彻底消除歧义。
+agent 曾会把 `#2` 解析成上下文中的另一份编号列表，例如 todo 文件或清单，而不是配置好的追踪器。现在 `implement` 会从 issue 跟踪器获取传入的引用（以及它的 spec，如果有），在开始前说明 ticket 标题；引用含糊时会先询问。确认标题是你要处理的 ticket；提供 issue URL 或 `owner/repo#2` 可彻底消除歧义。
 
 ## 怎样算成功
 

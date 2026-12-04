@@ -27,13 +27,13 @@ disable-model-invocation: true
 - `docs/agents/` — 这个技能之前的产出是否已存在？
 - `.scratch/` — 表明本地 markdown issue 跟踪器约定已在使用的迹象
 - `triage` 技能是否已安装？（与这个技能文件夹并列的 `triage` 技能文件夹，或你的可用技能中有 `triage`。）这决定 B 节是否执行。
-- Monorepo 信号 — 有 `pnpm-workspace.yaml`、`package.json` 里有 `workspaces` 字段，或有带自己的 `src/` 的 `packages/*`。只在真正大的多包仓库里出现；没有它们就是单上下文，而几乎所有仓库都是单上下文。
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html)，即领域驱动设计（DDD）中的限界上下文。几乎所有仓库都只有一个。
 
 ### 2. 呈现发现并询问
 
 总结哪些存在、哪些缺失。然后按顺序过各节——一节、一个回答，然后下一节。
 
-每节先用推荐答案开头，让用户一个字就能接受。只有在选择确实分叉时才给一行解释；当探索已经解决了该节时就整节跳过（没装 `triage` 时跳过 B 节，没有 monorepo 时跳过 C 节）。
+每节先用推荐答案开头，让用户一个字就能接受。只有在选择确实分叉时才给一行解释；当探索已经解决了该节时就整节跳过（没装 `triage` 时跳过 B 节，只有一个限界上下文时跳过 C 节）。
 
 **A 节 — Issue 跟踪器。**
 
@@ -60,7 +60,7 @@ GitHub 或 GitLab 跟踪器必须对应一个可访问的仓库。如果用户�
 
 **C 节 — 领域文档。** 默认**单上下文**——仓库根目录一个 `GLOSSARY.md` + `docs/adr/`。这适合几乎所有仓库；不问直接写。
 
-只有当探索发现 monorepo 信号时，才提供**多上下文**——一个指向各上下文 `GLOSSARY.md` 文件的根级 `GLOSSARY-MAP.md`。然后确认他们想要哪种布局。
+只有当探索发现多个限界上下文时，才提供**多上下文**——一个指向各上下文 `GLOSSARY.md` 文件的根级 `GLOSSARY-MAP.md`。然后确认他们想要哪种布局。
 
 ### 3. 确认并编辑
 

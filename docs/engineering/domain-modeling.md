@@ -55,6 +55,10 @@ ADR 的三条测试缺任何一条，就不写 ADR。一个容易逆转的决策
 
 大小只是症状。问题在于文件收进了不属于词汇表的实现细节和决策。修法是一条直接的指令：`/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`。对着一个臃肿的文件跑它，大部分内容都会消掉。只有当文件已经精简、却仍覆盖读者不愿同时掌握的两个领域时，才用 `GLOSSARY-MAP.md` 拆分；拆分臃肿文件只会得到几份臃肿文件。技能在这方面的指引还不够强，无法在一开始就阻止这种膨胀，追踪这件事的 issue 仍然开放。
 
+**我需要 `GLOSSARY.md` 还是 `GLOSSARY-MAP.md`？**
+
+先从一份 `GLOSSARY.md` 开始。按 [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html)（限界上下文）的数量判断，而不是按 packages 数量判断：一个有二十个 package 的 monorepo 也可能共用一套语言。当仓库的两个部分中同一个词表示不同事物，且两种含义都正确时，再改用 `GLOSSARY-MAP.md`。要拆分时，运行 `/domain-modeling split GLOSSARY.md by bounded context`。每个上下文都有自己的 `GLOSSARY.md`，根目录的 map 会链接到它们。
+
 **为什么叫 `GLOSSARY.md`，而不是 `CONTEXT.md`？**
 
 在 1.3.0 之前，它叫 `CONTEXT.md`（以及 `CONTEXT-MAP.md`）。该文件只是一份词汇表，因此 `GLOSSARY.md` 清楚说明了它的用途。正如一位读者所说："with ai agents everything is [context](https://www.aihero.dev/ai-coding-dictionary/context)"。如果你的 repo 中仍有 `CONTEXT.md`，请重新运行 `/setup-matt-pocock-skills`：它会提议通过 `git mv` 重命名文件，并更新 `docs/agents/domain.md` 中的相应名称。这套技能中的所有技能都会查找 `GLOSSARY.md`，因此保留旧名称意味着要给它们全部打补丁。

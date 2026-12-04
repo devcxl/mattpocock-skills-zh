@@ -9,7 +9,7 @@ description: 构建和完善项目的领域模型。当讨论代码库术语、�
 
 ## 文件结构
 
-大多数 repo 只有一个 context：
+大多数 repo 只有一个 [bounded context](https://martinfowler.com/bliki/BoundedContext.html)（领域驱动设计中的概念）：
 
 ```
 /

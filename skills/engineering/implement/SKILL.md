@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 根据用户在 spec 或 tickets 中描述的内容实现工作。
 
-如果用户传入 ticket 引用，先从 issue 跟踪器获取该 ticket，并在开始前说明标题。引用含糊时先询问。
+如果用户传入 ticket 引用，先从 issue 跟踪器获取该 ticket（以及它的 spec，如果有），并在开始前说明标题。引用含糊时先询问。
 
 尽可能在预先约定的 seam 处调用 Skill 工具并传入 "tdd"。
 

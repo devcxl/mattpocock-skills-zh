@@ -1,5 +1,35 @@
 # mattpocock-skills
 
+## 1.4.0
+
+### Minor Changes
+
+- `grilling` 不再要求智能体在其子智能体仍在探索时提问。那些过早提出的问题可能会在你回答期间发生变化，也可能分批追加。感谢 @itsramiel。
+
+### Patch Changes
+
+- `improve-codebase-architecture` 现在会在 grilling loop 开始时加载 `domain-modeling`，让 agent 知道何时值得提出 ADR。感谢 @JayYa。
+
+- `domain-modeling` 和 `setup-matt-pocock-skills` 现在会链接到 Martin Fowler 对 bounded context 的说明。
+
+- `handoff` 文档现在会以编写日期和时间开头，并提醒下一个智能体在对分支、PR 和 issue 采取行动前先检查它们。感谢 @nbost130 和 @OrenSegal。
+
+- `implement` 现在会在获取 ticket 时一并获取它的 spec，因此能看到 `to-spec` 中约定的测试接缝。感谢 @fabiandistler。
+
+- implement-spec：父智能体会将所有动手工作（包括调试）都委派给子智能体，使自身上下文能够贯穿整个规范的执行过程。感谢 @jvdijk。
+
+- `implement-spec` 现在会在将 PR 标记为 ready 之前重写 PR 正文，而不是留下创建 PR 时的占位内容。感谢 @JayYa。
+
+- `prototype`：构建前现在必须先读取对应分支的文件（`LOGIC.md` 或 `UI.md`）。此前它会根据一句话摘要开始构建。感谢 @MLazolatorre。
+
+- `retro` 现在说明 `writing-for-agents` 风格指南适用于引导文件，因此它给你的报告会保持为易读的散文。感谢 @Elemand3D。
+
+- `setup-matt-pocock-skills` 现在会在仓库存在多个限界上下文时提供 `GLOSSARY-MAP.md`。此前它会查找 JavaScript workspace 文件。感谢 @max-lancaster。
+
+- `wayfinder`：`prototype` 类型的 ticket 现在会按 `prototype` 技能流程处理。此前 agent 会直接根据 wayfinder 自己的摘要构建。感谢 @MLazolatorre 和 @VladimirMarko。
+
+- `wizard`：在不支持 dim 样式的 macOS 终端中，脚本现在不会在输出任何内容前退出。感谢 @the-kwisatz-haderach。
+
 ## 1.3.9
 
 ### Patch Changes

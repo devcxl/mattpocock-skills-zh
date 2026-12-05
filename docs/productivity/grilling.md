@@ -26,7 +26,7 @@
 
 每一轮里所有问题都按固定格式呈现：编号、带标题，前面是 `❓`，正文，然后是 agent 的推荐答案独占一行 `➡️`。这正是为什么一轮可以按编号回答："1 是的，2 选第二个，3 不要，原因是……"：而不是把问题原文抄回。这个格式有一个已知的粗糙边角：有时推荐答案会*反对*问题本身的措辞，于是同意推荐答案意味着对问题回答"不"。遇到这种情况，按推荐答案作答并说明。
 
-设计的另一半是事实与决策的拆分。**事实**是技能自己的工作：当一个前沿问题需要 [environment](https://www.aihero.dev/ai-coding-dictionary/environment) 能确认的东西时，它派出一个在全新[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)中运行的 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 去找，而不是问你。它不会因此阻塞：只有那些下游依赖这次探查的问题需要等子代理报告：前沿的其余部分现在就问。**决策**是你的，它必须等你。一个跑 `grilling` 的 agent 自己回答决策，那是它破坏了技能，而不是灵活理解。session 在前沿为空时结束，而在用户确认你们已经达成共识之前，它不会基于你同意的内容动手。
+设计的另一半是事实与决策的拆分。**事实**是技能自己的工作：当一个前沿问题需要 [environment](https://www.aihero.dev/ai-coding-dictionary/environment) 能确认的东西时，它派出一个在全新[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)中运行的 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 去找，而不是问你。**决策**是你的，它必须等你。一个跑 `grilling` 的 agent 自己回答决策，那是它破坏了技能，而不是灵活理解。session 在前沿为空时结束，而在用户确认你们已经达成共识之前，它不会基于你同意的内容动手。
 
 诚实的局限：前沿是 agent 的判断，不是算出来的图。它可能把两个问题放进同一轮，事后才发现其中一个的答案本应改变另一个。除了你指出来，没有别的防御：这会在下一轮重新打开受影响的分支。
 
@@ -78,7 +78,6 @@ When grilling, ask one question at a time.
 - 一轮中没有任何问题需要同一轮里的另一个问题先被回答。
 - 后面的轮次会问前一轮无法问的事。
 - 它会自己去查事实：读文件、派子代理：而不是问你能查到的东西。
-- 后台进行的研究不会让整轮停下来；只有依赖它的那些问题在等。
 - 它在结束时停下来，让你确认已经达成共识，而不是开始动手。
 - 问题数量高，轮数少。
 

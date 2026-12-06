@@ -2,4 +2,4 @@
 "mattpocock-skills": patch
 ---
 
-`prototype`：构建前现在必须先读取对应分支的文件（`LOGIC.md` 或 `UI.md`）。此前它会根据一句话摘要开始构建。感谢 @MLazolatorre。
+`prototype`：agent 现在必须先读取相应分支文件（`LOGIC.md` 或 `UI.md`），再开始构建。此前它会仅凭一行摘要就开始构建。感谢 [@MLazolatorre]。

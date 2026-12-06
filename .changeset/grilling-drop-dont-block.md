@@ -2,4 +2,4 @@
 "mattpocock-skills": minor
 ---
 
-`grilling` 不再要求智能体在其子智能体仍在探索时提问。那些过早提出的问题可能会在你回答期间发生变化，也可能分批追加。感谢 @itsramiel。
+`grilling` 不再要求 agent 在子代理仍在探查时就提出问题。用户作答期间，这些过早的问题可能会变化，或分批追加。感谢 [@itsramiel]。

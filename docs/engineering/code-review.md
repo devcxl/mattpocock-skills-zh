@@ -56,7 +56,7 @@ Spec 轴需要一个存在且可找到的 spec。它按这个顺序查找：
 - **插件市场。** 每个技能都会带上 `mattpocock-skills:` 前缀，内置技能就很难通过无前缀名称调用。
 - **普通 skills 安装。** 本地文件胜出，这个技能会遮蔽内置技能。
 
-一种办法是彻底移除 Claude Code 的内置技能，这样能省下大量[上下文（context）](https://www.aihero.dev/ai-coding-dictionary/context)，冲突也就不再重要。遮蔽本身可以说是 Claude Code 的 [harness](https://www.aihero.dev/ai-coding-dictionary/harness) bug（技能作者理应可以随意命名技能），所以另一个办法是重命名本地副本。`npx skills update` 会撤销对 frontmatter 的修改或目录重命名。用户报告的持久变通方案是把技能 fork 成新名字，并从受管集合中移除 `code-review`。记下 fork 时的 commit，以便手动重新同步。
+建议的做法是关闭 Claude Code 的内置技能：在 `~/.claude/settings.json` 中设置 `"disableBundledSkills": true`。这样能省下大量[上下文（context）](https://www.aihero.dev/ai-coding-dictionary/context)，冲突也就不再重要，而且那些按名称调用 `code-review` 的技能（[implement](https://aihero.dev/skills-implement)、[implement-spec](https://aihero.dev/skills-implement-spec)）也会调用到本技能。遮蔽本身可以说是 Claude Code 的 [harness](https://www.aihero.dev/ai-coding-dictionary/harness) bug（技能作者理应可以随意命名技能），所以另一个办法是重命名本地副本。`npx skills update` 会撤销对 frontmatter 的修改，或将重命名的目录恢复原状。用户反馈的持久解决办法是将该技能 fork 并改用新名称，然后从受管理的技能列表中移除 `code-review`。记下 fork 所依据的 commit，以便之后手动重新同步。
 
 **它的子代理老是再次调用 `/code-review`，生出更多代理。**
 

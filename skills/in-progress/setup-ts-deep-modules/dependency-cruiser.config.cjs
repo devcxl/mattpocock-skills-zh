@@ -69,7 +69,7 @@ module.exports = {
       comment: "不允许依赖循环。如果你想允许 packages 之外的循环，请把作用域限定为 `^${R}/`。",
       severity: "error",
       from: {},
-      to: { circular: true },
+      to: { circular: true, viaOnly: { dependencyTypesNot: ["type-only"] } },
     },
 
     // --- 分层（可选，默认关闭） ----------------------------------
@@ -85,6 +85,7 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
+    tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },
     enhancedResolveOptions: {
       extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],

@@ -46,7 +46,7 @@ disable-model-invocation: true
 - **本地 markdown** — issue 作为 `.scratch/<feature>/` 下的文件存在本仓库中（适合单人项目或没有 remote 的仓库）
 - **其他**（Jira、Linear 等）— 让用户用一段话描述工作流；技能会把它记录为自由文本
 
-把选择记录在 `docs/agents/issue-tracker.md`。GitHub 和 GitLab 模板带有"PRs as a request surface"（把 PR 当作请求入口）标志，默认**关闭**——保持关闭，不要提起它；想把外部 PR 放进分类队列的用户可以稍后在文件里打开这个标志。
+把选择记录在 `docs/agents/issue-tracker.md`。GitHub 和 GitLab 模板带有"PRs as a request surface"（把 PR 当作请求入口）标志，默认**关闭**。保持关闭：如果用户想把外部 PR 放进分类队列，之后可以在文件中切换此标志。
 
 GitHub 或 GitLab 跟踪器必须对应一个可访问的仓库。如果用户选择其中之一，而当前没有指向该 host 的 `git remote`，先向用户获取仓库 URL，再配置 remote（必要时先运行 `git init`，然后运行 `git remote add origin <url>`），之后才能继续。必须能在当前目录中通过 `gh repo view` / `glab repo view` 查看项目；如果无法查看，就停止并告诉用户缺少什么。
 

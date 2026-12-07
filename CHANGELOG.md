@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.4.1
+
+### Patch Changes
+
+- `teach`：删除了技能中没有任何内容引用的孤立文件 `GLOSSARY-FORMAT.md`。感谢 [@hiwigiwi]。
+
 ## 1.4.0
 
 ### Minor Changes

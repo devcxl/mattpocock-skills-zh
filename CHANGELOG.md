@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.4.2
+
+### Patch Changes
+
+- setup-ts-deep-modules：dependency-cruiser 配置现在也会识别 `import type`，因此仅类型的深路径导入不再能绕过边界规则，且仅类型的循环依赖不会被标记。verify 步骤还会说明扫描到 0 个模块的情况（这意味着 TypeScript 版本不受支持）。感谢 @trenddreamer。
+
+- setup-matt-pocock-skills：PR-request-surface 标志说明中删去了“不要主动提起这个选项”这层措辞。行为保持不变，措辞也不再触发 skills.sh 上 Snyk 的 prompt-injection 检查。
+
 ## 1.4.1
 
 ### Patch Changes

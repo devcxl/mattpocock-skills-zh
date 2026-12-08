@@ -9,6 +9,7 @@
     {
       "name": "mattpocock-skills",
       "source": "./",
+      "version": "1.4.2",
       "description": "Matt Pocock 用于真实工程的智能体技能：盘问、规格/工单流、TDD、代码评审、领域建模等。",
       "category": "engineering",
       "keywords": [

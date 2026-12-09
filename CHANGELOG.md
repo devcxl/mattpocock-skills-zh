@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.4.3
+
+### Patch Changes
+
+- grilling：只有每项事实都查明后，会话才算结束，因此代理不能再把尚未查证的事实搁置在“未验证”列表中，以此结束会话。感谢 [@jwross24]。
+
+- 该插件的 marketplace 条目现已声明其版本，并在每次发布时与 `package.json` 保持同步，因此会比较版本的 marketplace 客户端（例如 Oh My Pi 的 auto-update）可以发现新版本。感谢 @mrpops2ko。
+
 ## 1.4.2
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.4.5
+
+### Patch Changes
+
+- grilling：只有查明所有事实后，会话才算结束，因此 agent 不能再把未经核实的事实搁在“未核实”列表中就草草结束。感谢 @jwross24。
+
+- `tdd` 将第三种反模式命名为 mock drift：边界 mock 表现出真实依赖不可能有的行为。感谢 @FrankTub。
+
 ## 1.4.4
 
 ### Patch Changes

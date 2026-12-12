@@ -43,4 +43,4 @@
 - **阻塞**：GitLab 的**原生阻塞链接**——规范、UI 可见的表示。用 `/blocked_by #<n>` 快捷操作添加，以 note 形式发布（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻塞链接是 Premium/Ultimate 功能；在免费版（或不可用之处）回退到描述顶部的 `Blocked by: #<n>, #<n>` 行。当每个阻塞者都被关闭时，ticket 即解除阻塞。
 - **前沿查询**：用 `glab api projects/:id/issues/<map>/links` 列出地图的子 issue，只保留状态为 open 且带有 `wayfinder:<type>` 标签的 issue；排除有未关闭阻塞项的项目（即通过原生 `blocked_by` 链接指向未关闭 issue，调用 `glab api projects/:id/issues/<child-iid>/links`，或 `Blocked by` 行中有未关闭 issue），也排除已指派的项目；按地图顺序取第一个。
 - **认领**：`glab issue update <n> --assignee @me` — 会话的第一次写入。
-- **解决**：`glab issue note <n> --message "<answer>"`，然后 `glab issue close <n>`，然后把上下文指针（gist + 链接）追加到地图的 Decisions-so-far。
+- **解决**：`glab issue note <n> --message "<answer>"`，然后 `glab issue close <n>`，然后在地图的 `## Decisions so far` 标题下添加上下文指针（gist + 链接）。

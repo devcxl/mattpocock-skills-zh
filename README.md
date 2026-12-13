@@ -106,6 +106,14 @@ npx skills@latest add devcxl/mattpocock-skills-zh -a <agent>  # cursor, opencode
 
 安装器询问要安装哪些技能时，请选择 `setup-matt-pocock-skills`。更新时运行 `npx skills@latest update`；要获取新技能，请重新运行 `add`。上面的 agent 列表来自英文上游 2026-10-07 的测试，中文版路线尚未逐项实测。
 
+若要按某个提交时的原样安装单个技能，请固定安装器版本并使用完整 SHA：
+
+```bash
+npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` 会记录其来源提交。
+
 </details>
 
 ### 2. 运行安装向导

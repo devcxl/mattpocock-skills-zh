@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 - `git remote -v` 和 `.git/config` — 这是 GitHub 仓库吗？是哪一个？
 - 仓库根目录的 `AGENTS.md` 和 `CLAUDE.md` — 存在吗？里面是否已有 `## Agent skills` 章节？
-- 仓库根目录的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧版 `CONTEXT.md` / `CONTEXT-MAP.md`。如果发现旧版文件，询问是否要用 `git mv` 将其重命名为对应的 `GLOSSARY` 名称，并在 `docs/agents/domain.md` 中更新这些名称。
+- 仓库根目录的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧版 `CONTEXT.md` / `CONTEXT-MAP.md`。如果旧版文件存在且是领域术语表（而不是例如 `CLAUDE.md` 所链接的 agent 上下文文件），询问是否要用 `git mv` 将其重命名为对应的 `GLOSSARY` 名称，并在 `docs/agents/domain.md` 中更新这些名称。
 - `docs/adr/` 和任何 `src/*/docs/adr/` 目录
 - `docs/agents/` — 这个技能之前的产出是否已存在？
 - `.scratch/` — 表明本地 markdown issue 跟踪器约定已在使用的迹象
@@ -80,6 +80,8 @@ GitHub 或 GitLab 跟踪器必须对应一个可访问的仓库。如果用户�
 - 如果都不存在，问用户要创建哪一个——不要替他们选。
 
 当 `CLAUDE.md` 已存在时绝不创建 `AGENTS.md`（反之亦然）——总是编辑已经存在的那个。
+
+如果所选文件是符号链接，请编辑它指向的文件。
 
 如果所选文件中已有 `## Agent skills` 块，就地更新其内容，而不是追加一份重复的。不要覆盖用户对周围章节的编辑。
 

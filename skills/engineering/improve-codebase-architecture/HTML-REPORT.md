@@ -39,7 +39,7 @@
 
 ## 候选方案卡片
 
-图表承载主要信息。文字简洁明了，使用术语表词汇（来自 `/codebase-design` 技能），不加修饰。
+图表承载主要信息。文字简洁明了，使用术语表词汇（来自 `codebase-design` 技能），不加修饰。
 
 每个候选方案是一个 `<article>`：
 
@@ -105,7 +105,7 @@ Module 使用带边框和标签的 `<div>`。箭头使用内联 SVG `<line>` 或
 
 ## 语气
 
-简洁的平实语言——但架构名词和动词直接来自 `/codebase-design` 技能。简洁不是偏离术语的借口。
+简洁的平实语言——但架构名词和动词直接来自 `codebase-design` 技能。简洁不是偏离术语的借口。
 
 **准确使用：** module、interface、implementation、depth、deep、shallow、seam、adapter、leverage、locality。
 
@@ -120,4 +120,4 @@ Module 使用带边框和标签的 `<div>`。箭头使用内联 SVG `<line>` 或
 
 **收益项目符号**以术语表词汇命名收益：*"locality：bug 集中在一个 module 中"*、*"leverage：一个 interface，N 个调用点"*、*"interface 缩小；implementation 吸收了 wrapper"*。不要写 *"easier to maintain"* 或 *"cleaner code"*——这些术语不在术语表中，不配占据位置。
 
-不要犹豫不决，不要铺垫，不要写"值得指出的是……"。如果一个句子可以变成项目符号，就把它变成项目符号。如果一个项目符号可以删除，就删除它。如果一个术语不在 `/codebase-design` 的术语表中，在发明新术语之前，先找一个已有的术语。
+不要犹豫不决，不要铺垫，不要写"值得指出的是……"。如果一个句子可以变成项目符号，就把它变成项目符号。如果一个项目符号可以删除，就删除它。如果一个术语不在 `codebase-design` 的术语表中，在发明新术语之前，先找一个已有的术语。

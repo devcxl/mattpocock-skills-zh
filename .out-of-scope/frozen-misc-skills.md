@@ -1,6 +1,6 @@
 # `misc/` 技能的变更
 
-`skills/misc/` 下的技能（`git-guardrails-claude-code`、`migrate-to-shoehorn`、`scaffold-exercises`、`setup-pre-commit` 以及之后放入该目录的其他技能）均已冻结。针对这些技能的 bug 报告、功能请求和 PR 都会关闭。
+`skills/misc/` 下的技能（`git-guardrails-claude-code`、`migrate-to-shoehorn`、`scaffold-exercises` 以及之后放入该目录的其他技能）均已冻结。针对这些技能的 bug 报告、功能请求和 PR 都会关闭。
 
 ## 为什么不在范围内
 

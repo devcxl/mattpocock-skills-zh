@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.4.7
+
+### Patch Changes
+
+- README：展示如何在固定提交上安装单个技能。感谢 @docdownunder。
+
 ## 1.4.6
 
 ### Patch Changes

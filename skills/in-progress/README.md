@@ -15,5 +15,5 @@ INSTALL_INTERNAL_SKILLS=1 npx skills@latest add devcxl/mattpocock-skills-zh --sk
 - **[claude-handoff](./claude-handoff/SKILL.md)** ： 把当前对话交接给一个全新的后台 agent，让它立刻接手工作，注入交接摘要的方式是通过 `claude --bg`。用户调用。
 - **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)** ： 把 dependency-cruiser 接入 TypeScript 仓库，使每个 package 成为一个深度模块：实现隐藏在子文件夹中，只能通过入口点文件访问，测试通过这些入口点对实现进行验证。用户调用。
 - **[software-factory](./software-factory/SKILL.md)** ：为设计软件工厂提供一套共同语言：它运行的任务以及它接入的服务。与盘问会话搭配使用。用户调用。
-- **[chief-of-staff](./chief-of-staff/SKILL.md)** ： 将工作委派给新的子代理，并把从中学到的内容记录在按日期整理的 wiki 中，以便下一次会话接续处理。由用户主动调用。
+- **[ea](./ea/SKILL.md)**：你的执行助理：把任何事情交给它，它会记住所学内容，你无需管理它的上下文。由用户调用。
 - **[perfect-docs](./perfect-docs/SKILL.md)**：文档站点的目标状态：快速入门、Learn、Guides 和 Reference 各司其职，每项事实只有一个归属位置；概念按学习图顺序讲解；所有代码示例均以源码校验，所有导出项均有覆盖，并严格维护交叉链接和重定向。用户调用。

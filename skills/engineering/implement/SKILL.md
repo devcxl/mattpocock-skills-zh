@@ -14,4 +14,4 @@ disable-model-invocation: true
 
 完成后，将你的工作提交到当前分支。
 
-然后调用 Skill 工具并传入 "code-review" 来审查工作。如有修复，应另行提交。
+然后调用 Skill 工具并传入“code-review”，审查本次会话中的所有提交，并将任何修复作为新提交追加到现有提交之后。

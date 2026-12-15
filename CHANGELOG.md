@@ -1,5 +1,21 @@
 # mattpocock-skills
 
+## 1.4.8
+
+### Patch Changes
+
+- code-review：移除 Standards 和 Spec 子 agent 简述中的“400 字以内”限制；该限制会在大型 diff 中悄然遗漏发现项。感谢 @kashman001（[#1594](https://github.com/mattpocock/skills/issues/1594)）。
+
+- improve-codebase-architecture：直接以名称引用 `codebase-design` 技能，而不是将其称为 `/codebase-design` 斜杠命令，因为没有这类命令的 harness 无法执行。感谢 @kashman001（[#1595](https://github.com/mattpocock/skills/issues/1595)）。
+
+- 移除 **`setup-pre-commit`** 技能。它被冻结在 `misc/` 中，最后一步还会暂存并提交所有已更改文件，把无关的进行中工作一并提交。感谢 @kashman001 报告此问题（[#1597](https://github.com/mattpocock/skills/issues/1597)）。没有替代技能。可以直接让 agent 设置 Husky 和 lint-staged，或继续使用已安装的副本。
+
+- setup-matt-pocock-skills：只有当 `CONTEXT.md` 是领域术语表时才提议重命名；如果 `CLAUDE.md`/`AGENTS.md` 是符号链接，则通过其目标文件进行编辑。感谢 @kashman001。
+
+- teach：仅引用本次会话中已打开的 URL，这样课程就不会再链接到失效页面或虚构的锚点。感谢 @mxr576（[#1599](https://github.com/mattpocock/skills/issues/1599)）。
+
+- `wayfinder` 会将每项已解决的决策添加到地图的“Decisions so far”标题下，而不是追加到地图末尾，以免内容落在“Out of scope”之下。`setup-matt-pocock-skills` 编写的跟踪器文档也作了相同说明。感谢 @lucasmsoares96。
+
 ## 1.4.7
 
 ### Patch Changes

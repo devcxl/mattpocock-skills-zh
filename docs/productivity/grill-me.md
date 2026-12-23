@@ -16,7 +16,7 @@
 - **要对照一份代码库。** 用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)。它进行同样的访谈，但[有状态](https://www.aihero.dev/ai-coding-dictionary/stateful)：会读取你的代码，并把学到的东西保存在 `GLOSSARY.md` 和 ADR 里。
 - **一次会话装不下。** 用 [wayfinder](https://aihero.dev/skills-wayfinder)。它把整项工作画成一张地图，并在其中运行 grilling session。
 
-把 [plan mode](https://www.aihero.dev/ai-coding-dictionary/agent-mode) 关掉。Plan mode 会让 agent 急着产出计划，而你需要的是让它继续提问。
+把 [plan mode](https://www.aihero.dev/ai-coding-dictionary/agent-mode) 关掉。[Plan mode](https://www.aihero.dev/plan-mode-introduction) 会让 agent 急着产出计划，而你需要的是让它继续提问。
 
 ## 这是一场对话，不是一场访谈
 

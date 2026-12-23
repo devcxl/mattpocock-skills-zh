@@ -2,7 +2,7 @@
 
 `to-tickets` 拿一份计划、一份 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)，或者你正在进行的对话，把它切成你 issue 追踪器上的一组 **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)**。每张 ticket 声明它的**阻塞边**：那些必须先完成才能开始它的其他 tickets。
 
-每张 ticket 都是一发**示踪弹**：穿过这次变更每一层（schema、API、UI、tests）的一条窄而完整的路径，在它落地的那一刻能独立被演示。这正是让它表现不同于"切工作"的明显方式（一次切一层、最后集成）的约束。它也把每张 ticket 的大小调成装得下一次全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，因为会来接这张 ticket 的是一次从未见过你的 spec 的 [session](https://www.aihero.dev/ai-coding-dictionary/session)。
+每张 ticket 都是一发**[示踪弹](https://www.aihero.dev/tracer-bullets)**：穿过这次变更每一层（schema、API、UI、tests）的一条窄而完整的路径，在它落地的那一刻能独立被演示。这正是让它表现不同于"切工作"的明显方式（一次切一层、最后集成）的约束。它也把每张 ticket 的大小调成装得下一次全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window)，因为会来接这张 ticket 的是一次从未见过你的 spec 的 [session](https://www.aihero.dev/ai-coding-dictionary/session)。
 
 ## 何时使用
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 你有一份 spec issue，构建跨几次会话 | `/to-tickets`，或 `/to-tickets #<spec_issue>` |
 | 计划只在对话里，从未被写成 spec | `/to-tickets` 直接读线程，不需要 spec |
-| 整个变更装得下一次 context window | [implement](https://aihero.dev/skills-implement)，跳过 tickets |
+| 整个变更装得下一次 [context window](https://www.aihero.dev/what-is-the-context-window) | [implement](https://aihero.dev/skills-implement)，跳过 tickets |
 | 什么都还没决定 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，然后 [to-spec](https://aihero.dev/skills-to-spec) |
 | 一张 [wayfinder](https://aihero.dev/skills-wayfinder) 地图已经清完 | 先 [to-spec](https://aihero.dev/skills-to-spec) 把地图折成一份 spec，然后 `/to-tickets` |
 

@@ -45,7 +45,7 @@ spec 之所以存在，是因为 context window 有尽头。你在 [盘问（gri
 
 **为什么不直接从盘问到 `/to-tickets`、跳过 spec？**
 
-多数情况下你应该这么做；spec 只在多会话的工作上才挣回它的那一步。它值在哪里：tickets 是用完即弃的、spec 不是。每张 ticket 的大小被调到恰好装下一次全新的 context window，会被删除或关闭，而 spec 留下来作为住在它们背后的那份推理的唯一居所。在一次单会话变更上，那给你的是零，而你付了一笔额外的综合步骤，[model](https://www.aihero.dev/ai-coding-dictionary/model) 还可能漂移。直接走盘问 → `/implement`。
+多数情况下你应该这么做；spec 只在多会话的工作上才挣回它的那一步。它值在哪里：tickets 是用完即弃的、spec 不是。每张 ticket 的大小被调到恰好装下一次全新的 [context window](https://www.aihero.dev/what-is-the-context-window)，会被删除或关闭，而 spec 留下来作为住在它们背后的那份推理的唯一居所。在一次单会话变更上，那给你的是零，而你付了一笔额外的综合步骤，[model](https://www.aihero.dev/ai-coding-dictionary/model) 还可能漂移。直接走盘问 → `/implement`。
 
 **我刚完成一张 wayfinder 地图。我该喂它什么？**
 

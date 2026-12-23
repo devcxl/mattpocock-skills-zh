@@ -44,7 +44,7 @@
 
 **我的会话很长。现在跑，还是开个新会话？**
 
-默认它评审当前会话，这是最好的情况：挣扎还在上下文窗口里。如果会话已经漂出了[智能区](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就 [clear](https://www.aihero.dev/ai-coding-dictionary/clearing)，然后在会话日志里让一个全新的 `/retro` 指向之前那次会话。
+默认它评审当前会话，这是最好的情况：挣扎还在[上下文窗口](https://www.aihero.dev/what-is-the-context-window)里。如果会话已经漂出了[智能区](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就 [clear](https://www.aihero.dev/ai-coding-dictionary/clearing)，然后在会话日志里让一个全新的 `/retro` 指向之前那次会话。
 
 **agent 一直犯同样的错误。我该在 `CLAUDE.md` 里加一行吗？**
 

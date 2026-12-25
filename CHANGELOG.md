@@ -1,5 +1,21 @@
 # mattpocock-skills
 
+## 1.4.10
+
+### Patch Changes
+
+- GitLab 模板：改用 `glab mr note create` 给合并请求写评论，因为 glab 已弃用裸 `glab mr note` 上的 `--message`。感谢 @akunzai。
+
+- domain-modeling: 当一个泛称名词在同一语境下会有两种含义时，用拥有它的概念来**限定**它（**Message Action**，而不是 **Action**）。
+
+- `setup-matt-pocock-skills` 不再指示 agent 通过符号链接的 `CLAUDE.md` 或 `AGENTS.md` 进行编辑，这可能会修改仓库之外的文件。感谢 @deniskern 报告此问题。
+
+- `wayfinder`: 当不再有前沿 ticket 时，agent 会询问用户如何把**尚未明确**转化为 ticket；地图只有在**尚未明确**为空时才算完成。感谢 @guywal 报告此问题。
+
+- `wayfinder`: research ticket 总是会阻塞讨论其发现的 grilling ticket，因此发现绝不会被记录为用户并未做出的决策。感谢 @adamslowe 报告此问题。
+
+- `wizard` 在提示处按下回车时，不再用一个空值覆盖它无法解码的已保存 `.env` 值（例如 `"pa\$\$word"`）：它会给出警告，并要求重新输入该值（[#1500](https://github.com/mattpocock/skills/issues/1500)）。感谢 @shuhuNB515。
+
 ## 1.4.9
 
 ### Patch Changes

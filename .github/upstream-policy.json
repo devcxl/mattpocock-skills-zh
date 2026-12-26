@@ -18,7 +18,6 @@
     ".github/**",
     ".changeset/**",
     "CHANGELOG.md",
-    "CHANGELOG-legacy.md",
     "package.json",
     "package-lock.json",
     ".claude-plugin/**"

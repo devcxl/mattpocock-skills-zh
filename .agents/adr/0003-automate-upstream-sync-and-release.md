@@ -26,7 +26,7 @@
 ### 版本号重置
 
 - 当前版本从 `1.4.10` 重置为上游最新 tag `1.3.2`，之后跟随上游 tag。
-- 旧版本记录保存在 `CHANGELOG-legacy.md`；`CHANGELOG.md` 从 `1.3.2` 开始，后续版本由发布任务按上游 tag 插入到顶部。
+- `CHANGELOG.md` 是上游 `CHANGELOG.md` 的简体中文翻译版，后续版本由发布任务按上游 tag 翻译并插入到顶部；此前误建的 `CHANGELOG-legacy.md` 已删除。
 - 已自行发布的 `v1.3.3` 到 `v1.4.10` 占用上游未来版本号；用 `scripts/upstream/migrate-legacy-tags.sh --apply` 归档为 `archive/zh-<tag>` 后删除远端旧 tag。该操作需要人工执行。
 - 已安装 1.4.10 的客户端不会自动降级到 1.3.x，需要一次手动重装或强制刷新。
 

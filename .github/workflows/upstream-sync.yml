@@ -15,6 +15,10 @@ on:
         description: "本轮最多处理的上游 commit 数"
         type: string
         default: "8"
+      auto_merge:
+        description: "是否自动合并同步 PR；关闭后只创建 PR 供人工检查"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -137,7 +141,7 @@ jobs:
           fi
 
       - name: Merge sync PR
-        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true && inputs.auto_merge != false
         env:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
         run: |

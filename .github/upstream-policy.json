@@ -1,0 +1,26 @@
+{
+  "upstreamRepo": "mattpocock/skills",
+  "translate": [
+    "skills/**",
+    "docs/**",
+    ".out-of-scope/**",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SCOPE.md",
+    "GLOSSARY.md"
+  ],
+  "local": [
+    ".agents/**",
+    "AGENTS.md",
+    "scripts/**"
+  ],
+  "ignore": [
+    ".github/**",
+    ".changeset/**",
+    "CHANGELOG.md",
+    "CHANGELOG-legacy.md",
+    "package.json",
+    "package-lock.json",
+    ".claude-plugin/**"
+  ]
+}

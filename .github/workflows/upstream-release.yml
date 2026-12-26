@@ -1,0 +1,127 @@
+name: upstream-release
+
+# 每天北京时间 13:00（UTC 05:00）检查上游新 tag。只有在对应 commit 已完成
+# 翻译同步后，才按上游版本号更新版本文件、补写中文 CHANGELOG 并打同名 tag。
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只检查可发布的 tag，不做任何提交和打 tag"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Sync upstream release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check for open OpenCode PR
+        id: existing
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          open=$(gh pr list --state open --limit 100 --json headRefName \
+            --jq 'map(select(.headRefName | startswith("opencode/"))) | length')
+          echo "open=$open" >> "$GITHUB_OUTPUT"
+          if [ "$open" != "0" ]; then
+            echo "::notice::已有打开的 OpenCode PR，跳过本次版本同步，等待人工处理"
+          fi
+
+      - name: Fetch upstream and tags
+        if: steps.existing.outputs.open == '0'
+        run: |
+          set -euo pipefail
+          if git remote get-url upstream >/dev/null 2>&1; then
+            upstream_url=$(git remote get-url upstream)
+          else
+            upstream_url="https://github.com/mattpocock/skills.git"
+            git remote add upstream "$upstream_url"
+          fi
+          git fetch --no-tags upstream '+refs/heads/main:refs/remotes/upstream/main' '+refs/tags/v*:refs/upstream-tags/v*'
+          git fetch --no-tags --force origin '+refs/tags/v*:refs/tags/v*'
+
+      - name: Plan release
+        id: plan
+        if: steps.existing.outputs.open == '0'
+        run: node scripts/upstream/plan-release.mjs
+
+      - name: Run OpenCode release preparation
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_release == 'true' && steps.plan.outputs.mode == 'prepare' && inputs.dry_run != true
+        uses: ./.github/actions/opencode-github-run
+        with:
+          prompt: |
+            阅读并遵循 .github/opencode/release-upstream.md 和 .sync/release.json，
+            完成上游版本的中文 CHANGELOG 与版本号更新。不要执行 git commit 或 git push。
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          OPENCODE_PROVIDER_ID: ${{ vars.OPENCODE_PROVIDER_ID }}
+          OPENCODE_MODEL_ID: ${{ vars.OPENCODE_MODEL_ID }}
+          OPENCODE_BASE_URL: ${{ vars.OPENCODE_BASE_URL }}
+          OPENCODE_PROVIDER_NPM: ${{ vars.OPENCODE_PROVIDER_NPM }}
+          OPENCODE_PROVIDER_NAME: ${{ vars.OPENCODE_PROVIDER_NAME }}
+          OPENCODE_MODEL_NAME: ${{ vars.OPENCODE_MODEL_NAME }}
+
+      - name: Validate release branch
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_release == 'true' && steps.plan.outputs.mode == 'prepare' && inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          node scripts/upstream/validate-release.mjs
+          npm run check-plugin-version
+          echo "::notice::发布 PR 修改了 .claude-plugin 清单，合并后请按 AGENTS.md 运行 claude plugin validate . --strict 复核"
+
+      - name: Merge release PR
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_release == 'true' && steps.plan.outputs.mode == 'prepare' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          if [ "$branch" = "main" ] || [ "$branch" = "HEAD" ]; then
+            echo "::error::OpenCode 没有创建发布分支，可能没有产生任何改动"
+            exit 1
+          fi
+          pr=$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "::error::找不到分支 $branch 对应的 PR"
+            exit 1
+          fi
+          gh pr edit "$pr" --title "release: 同步上游 ${{ steps.plan.outputs.tag }}"
+          git checkout --detach HEAD
+          gh pr merge "$pr" --squash --delete-branch
+
+      - name: Create and push release tag
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_release == 'true' && inputs.dry_run != true
+        run: node scripts/upstream/tag-release.mjs
+
+      - name: Write dry-run summary
+        if: steps.existing.outputs.open == '0' && inputs.dry_run == true
+        run: |
+          if [ "${{ steps.plan.outputs.has_release }}" = "true" ]; then
+            echo "### dry-run：可发布 ${{ steps.plan.outputs.tag }}（模式：${{ steps.plan.outputs.mode }}）" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### dry-run：没有可发布的版本" >> "$GITHUB_STEP_SUMMARY"
+          fi

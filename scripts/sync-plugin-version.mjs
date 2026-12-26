@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Copies package.json's version into .claude-plugin/plugin.json and into the
 // plugin's entry in .claude-plugin/marketplace.json.
-// Runs as part of `npm run version`, immediately after `changeset version`.
-// With --check it changes nothing and exits 1 if any version differs.
+// Used by the upstream release workflow after package.json is set to the
+// upstream tag's version. With --check it changes nothing and exits 1 if any
+// version differs.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

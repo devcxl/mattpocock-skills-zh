@@ -1,0 +1,164 @@
+name: upstream-sync
+
+# 每天北京时间 12:00（UTC 04:00）检查上游 mattpocock/skills 的新 commit，
+# 用 OpenCode 翻译并在校验通过后自动合并；也可手动触发。
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只生成变更清单，不运行 OpenCode、不提交"
+        type: boolean
+        default: false
+      max_commits:
+        description: "本轮最多处理的上游 commit 数"
+        type: string
+        default: "8"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream and translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check for open OpenCode PR
+        id: existing
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          open=$(gh pr list --state open --limit 100 --json headRefName \
+            --jq 'map(select(.headRefName | startswith("opencode/"))) | length')
+          echo "open=$open" >> "$GITHUB_OUTPUT"
+          if [ "$open" != "0" ]; then
+            echo "::notice::已有打开的 OpenCode PR，跳过本次同步，等待人工处理"
+          fi
+
+      - name: Fetch upstream
+        if: steps.existing.outputs.open == '0'
+        run: |
+          set -euo pipefail
+          if git remote get-url upstream >/dev/null 2>&1; then
+            upstream_url=$(git remote get-url upstream)
+          else
+            upstream_url="https://github.com/mattpocock/skills.git"
+            git remote add upstream "$upstream_url"
+          fi
+          git fetch --no-tags upstream '+refs/heads/main:refs/remotes/upstream/main'
+
+      - name: Plan sync batch
+        id: plan
+        if: steps.existing.outputs.open == '0'
+        env:
+          MAX_COMMITS: ${{ inputs.max_commits || '8' }}
+          MAX_FILES: "40"
+        run: node scripts/upstream/plan-sync.mjs
+
+      - name: Report local-only upstream changes in an issue
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_changes == 'true' && (steps.plan.outputs.local_count != '0' || steps.plan.outputs.unknown_count != '0') && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          target="${{ steps.plan.outputs.target_commit }}"
+          gh issue create \
+            --title "上游改动需要人工评估：${target:0:7}" \
+            --body-file .sync/local-report.md
+
+      - name: Advance state when nothing needs translation
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_changes == 'true' && steps.plan.outputs.has_translatable == 'false' && inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git rebase FETCH_HEAD
+          node scripts/upstream/advance-state.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/upstream-sync.json
+          if git diff --cached --quiet; then
+            echo "状态文件没有变化"
+            exit 0
+          fi
+          target=$(node -e "console.log(require('./.sync/manifest.json').targetCommit.slice(0,7))")
+          git commit -m "chore(sync): 记录上游 ${target}（无翻译变更）"
+          git push origin HEAD:main
+
+      - name: Run OpenCode translation
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true
+        uses: ./.github/actions/opencode-github-run
+        with:
+          prompt: |
+            阅读并遵循 .github/opencode/sync-upstream.md 和 .sync/manifest.json，
+            完成本轮上游变更的简体中文同步翻译任务。不要执行 git commit 或 git push。
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          OPENCODE_PROVIDER_ID: ${{ vars.OPENCODE_PROVIDER_ID }}
+          OPENCODE_MODEL_ID: ${{ vars.OPENCODE_MODEL_ID }}
+          OPENCODE_BASE_URL: ${{ vars.OPENCODE_BASE_URL }}
+          OPENCODE_PROVIDER_NPM: ${{ vars.OPENCODE_PROVIDER_NPM }}
+          OPENCODE_PROVIDER_NAME: ${{ vars.OPENCODE_PROVIDER_NAME }}
+          OPENCODE_MODEL_NAME: ${{ vars.OPENCODE_MODEL_NAME }}
+
+      - name: Install dependencies
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true
+        run: npm ci
+
+      - name: Validate translation branch
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          npm run check-frontmatter
+          node scripts/upstream/validate-sync.mjs
+          npm run check-plugin-version
+          if git diff --name-only "origin/main...HEAD" | grep -q '^\.claude-plugin/'; then
+            echo "::notice::本次修改了 .claude-plugin 清单，请在合并后按 AGENTS.md 运行 claude plugin validate . --strict 复核"
+          fi
+
+      - name: Merge sync PR
+        if: steps.existing.outputs.open == '0' && steps.plan.outputs.has_translatable == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          if [ "$branch" = "main" ] || [ "$branch" = "HEAD" ]; then
+            echo "::error::OpenCode 没有创建同步分支，可能没有产生任何改动"
+            exit 1
+          fi
+          pr=$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "::error::找不到分支 $branch 对应的 PR"
+            exit 1
+          fi
+          base_short=$(node -e "console.log(require('./.sync/manifest.json').baseCommit.slice(0,7))")
+          target_short=$(node -e "console.log(require('./.sync/manifest.json').targetCommit.slice(0,7))")
+          gh pr edit "$pr" --title "sync: 同步上游 ${base_short}..${target_short}"
+          git checkout --detach HEAD
+          gh pr merge "$pr" --squash --delete-branch
+
+      - name: Write dry-run summary
+        if: steps.existing.outputs.open == '0' && inputs.dry_run == true
+        run: |
+          echo "### dry-run 模式：只生成清单，未调用 OpenCode，也未提交" >> "$GITHUB_STEP_SUMMARY"

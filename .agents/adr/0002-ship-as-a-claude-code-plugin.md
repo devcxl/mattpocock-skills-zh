@@ -56,3 +56,7 @@
 ### 中文版适配
 
 本仓库继续使用自己的 marketplace。Claude Code 中文版必须先添加 `devcxl/mattpocock-skills-zh`，不能使用指向英文上游的 Claude Code 官方市场命令；本仓库的自动更新默认关闭。Codex、Copilot 和 VS Code 的中文版命令也指向本仓库，具体更新方式和未验证 caveat 见 [.agents/install-block.md](../install-block.md)。这些中文版路线尚未逐项实测。
+
+## 2026-12-27 更新：发布流程改为跟随上游 tag
+
+中文版已移除 changesets 与 `npm run version`，改由 [ADR 0003](./0003-automate-upstream-sync-and-release.md) 描述的定时 workflow 跟随上游 release tag 发版。本仓库的 `.claude-plugin/marketplace.json` 实际包含 `version` 字段，并由 `scripts/sync-plugin-version.mjs` 与 `plugin.json` 一起同步。

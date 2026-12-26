@@ -22,9 +22,17 @@ README 的中文版安装命令必须逐字复制自 [.agents/install-block.md](
 
 要把所有 `deprecated/` 和 `misc/` 之外的技能（重新）链到本地 harness 技能目录（`~/.claude/skills`、`~/.agents/skills`），运行 `scripts/link-skills.sh`。每条都是一个指向本仓库的符号链接，所以 `git pull` 会保持已安装技能为最新；新增、移除或重命名技能后再次运行该脚本。
 
-本仓库散文（`SKILL.md` 文件、文档、`README.md`、`CHANGELOG.md`、ADR、changeset、代码注释）中一律不出现 em-dash。某句话用到时，改写成逗号、冒号、句号、括号或连词中实际合适的那一个；切勿做盲目的字符替换。
+本仓库散文（`SKILL.md` 文件、文档、`README.md`、`CHANGELOG.md`、ADR、代码注释）中一律不出现 em-dash。某句话用到时，改写成逗号、冒号、句号、括号或连词中实际合适的那一个；切勿做盲目的字符替换。
 
 每个会调度 subagent 的 skill 都会要求以全新的上下文窗口启动它。有些 harness（比如 Codex）默认会分叉父会话，而分叉会继承父会话的上下文，这恰恰是 subagent 本应摆脱的东西。
+
+## 上游同步与发版
+
+- 上游 commit 的同步与翻译由 `.github/workflows/upstream-sync.yml` 每天定时执行，版本发布由 `.github/workflows/upstream-release.yml` 每天定时执行。设计记录见 [ADR 0003](./.agents/adr/0003-automate-upstream-sync-and-release.md)。
+- `.github/upstream-sync.json` 的 `syncedCommit` 是已翻译到的上游 commit，只能与对应翻译改动一起推进；`.github/upstream-policy.json` 定义翻译范围和本地维护范围。
+- 同步提示词和发布提示词分别在 `.github/opencode/sync-upstream.md` 与 `.github/opencode/release-upstream.md`。
+- 本仓库版本号严格跟随上游 release tag，不再使用 changesets 自增版本。发版只由 `upstream-release.yml` 更新版本号、CHANGELOG 并打同名 tag。
+- 上游同步脚本在 `scripts/upstream/`；OpenCode 固定使用 v1.19.6 执行 `opencode github run`，因为 OpenCode v2 移除了该子命令。
 
 ## Agent skills
 

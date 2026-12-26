@@ -1,0 +1,58 @@
+name: OpenCode GitHub run
+description: Install a pinned OpenCode v1 CLI and run opencode github run with the configured custom provider.
+
+inputs:
+  prompt:
+    description: Prompt passed to opencode github run
+    required: true
+  version:
+    description: Pinned OpenCode v1 version
+    required: false
+    default: "1.19.6"
+
+runs:
+  using: composite
+  steps:
+    - name: Cache OpenCode v1
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.opencode/bin
+        key: opencode-v1-${{ inputs.version }}-${{ runner.os }}-${{ runner.arch }}
+
+    - name: Install OpenCode v1
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl -fsSL https://opencode.ai/install | bash -s -- --version "${{ inputs.version }}" --no-modify-path
+
+    - name: Add OpenCode to PATH
+      shell: bash
+      run: echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+    - name: Configure git identity
+      shell: bash
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+    - name: Write custom provider config
+      shell: bash
+      run: node scripts/upstream/write-opencode-config.mjs "$RUNNER_TEMP/opencode-ci.json"
+
+    - name: Run opencode github run
+      shell: bash
+      env:
+        PROMPT: ${{ inputs.prompt }}
+        USE_GITHUB_TOKEN: "true"
+        OPENCODE_CONFIG: ${{ runner.temp }}/opencode-ci.json
+      run: |
+        set -euo pipefail
+        : "${GITHUB_TOKEN:?GITHUB_TOKEN is required}"
+        : "${OPENCODE_API_KEY:?OPENCODE_API_KEY is required}"
+        : "${OPENCODE_PROVIDER_ID:?OPENCODE_PROVIDER_ID is required}"
+        : "${OPENCODE_MODEL_ID:?OPENCODE_MODEL_ID is required}"
+        export MODEL="${OPENCODE_PROVIDER_ID}/${OPENCODE_MODEL_ID}"
+        "$HOME/.opencode/bin/opencode" --version
+        "$HOME/.opencode/bin/opencode" github run

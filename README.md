@@ -26,7 +26,7 @@ Matt Pocock 的智能体技能集面向真正的工程实践，而非 vibe codin
 
 ## 安装（30 秒配置）
 
-插件安装由各 agent 按其更新机制管理；[skills.sh](https://skills.sh/devcxl/mattpocock-skills-zh) 将可编辑的中文版技能文件复制到项目中，需要手动更新。**按 agent 选择一种安装方式，避免同一技能重复安装。**本页中文版命令均指向 `devcxl/mattpocock-skills-zh`。英文上游仓库 `mattpocock/skills` 的 Claude Code 官方市场命令不适用于中文版。下列 Claude Code、Codex、Copilot、VS Code、Gemini CLI 和 skills.sh 路线参考英文上游截至 2026-10-08 的支持情况并改用中文版仓库源，中文版路线尚未逐项实测。所有托管插件路线都要等 `.claude-plugin/plugin.json` 的 `version` 更新后才能获取新版本。本仓库发布工作流通过 `npm run version` 创建 `chore: version skills` 版本 PR；合并后，安装端再按各自的更新机制获取新版本。
+插件安装由各 agent 按其更新机制管理；[skills.sh](https://skills.sh/devcxl/mattpocock-skills-zh) 将可编辑的中文版技能文件复制到项目中，需要手动更新。**按 agent 选择一种安装方式，避免同一技能重复安装。**本页中文版命令均指向 `devcxl/mattpocock-skills-zh`。英文上游仓库 `mattpocock/skills` 的 Claude Code 官方市场命令不适用于中文版。下列 Claude Code、Codex、Copilot、VS Code、Gemini CLI 和 skills.sh 路线参考英文上游截至 2026-10-08 的支持情况并改用中文版仓库源，中文版路线尚未逐项实测。所有托管插件路线都要等 `.claude-plugin/plugin.json` 中的 `version` 更新后才能获取新版本。本仓库的版本同步工作流每天检查上游 `mattpocock/skills` 的新 tag，在对应变更完成翻译同步后自动更新 `package.json`、`.claude-plugin/plugin.json` 和 `.claude-plugin/marketplace.json` 的 `version`，提交并打同名 tag。合并并打 tag 后，安装端再按各自的更新机制获取新版本。
 
 ### 1. 获取技能
 
@@ -57,7 +57,7 @@ codex plugin marketplace add devcxl/mattpocock-skills-zh
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-按上游行为，Codex 默认在启动时自动更新。新版本仍需先合并本仓库的 `chore: version skills` 版本 PR。
+按上游行为，Codex 默认在启动时自动更新。新版本需等待本仓库版本同步工作流合并并打 tag。
 
 </details>
 

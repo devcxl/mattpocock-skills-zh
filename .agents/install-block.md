@@ -1,12 +1,12 @@
 # 中文版安装说明 canonical blocks
 
-`README.md`、`.changeset/*` 及其他直接提供安装命令的文档必须使用本文件对应的 canonical block，保持命令和说明逐字一致。先在此修改，再同步到消费者。
+`README.md` 及其他直接提供安装命令的文档必须使用本文件对应的 canonical block，保持命令和说明逐字一致。先在此修改，再同步到消费者。
 
 本仓库由 `devcxl` 维护，是 Matt Pocock 的 `mattpocock/skills` 项目的第三方简体中文汉化版。以下所有命令安装本仓库的中文版，不是英文上游原版。英文上游仓库是 [mattpocock/skills](https://github.com/mattpocock/skills)；不要把它的安装命令替换成中文版的默认命令。
 
 ## 优先采用可自动更新的托管安装
 
-Claude Code 中文版使用本仓库自己的 marketplace，不属于 Anthropic 官方市场，默认不会自动更新。Codex 和 Copilot CLI 通过本仓库的 `.claude-plugin/marketplace.json` 与 `plugin.json` 安装；VS Code 从本仓库安装插件。所有托管插件路线都要等 `.claude-plugin/plugin.json` 中的 `version` 更新后才能获取新版本。本仓库的发布工作流运行 `npm run version`，并创建 `chore: version skills` 版本 PR；脚本将 `package.json` 的版本同步到 `plugin.json`。合并该 PR 后，安装端再按各自的更新机制获取新版本。`.claude-plugin/marketplace.json` 没有 `version` 字段。
+Claude Code 中文版使用本仓库自己的 marketplace，不属于 Anthropic 官方市场，默认不会自动更新。Codex 和 Copilot CLI 通过本仓库的 `.claude-plugin/marketplace.json` 与 `plugin.json` 安装；VS Code 从本仓库安装插件。所有托管插件路线都要等 `.claude-plugin/plugin.json` 中的 `version` 更新后才能获取新版本。本仓库的版本同步工作流每天检查上游 `mattpocock/skills` 的新 tag，在对应变更完成翻译同步后自动更新 `package.json`、`.claude-plugin/plugin.json` 和 `.claude-plugin/marketplace.json` 的 `version`，提交并打同名 tag。合并并打 tag 后，安装端再按各自的更新机制获取新版本。
 
 下表中的 Codex、Copilot、VS Code、Gemini CLI 和 skills.sh 行为依据英文上游截至 2026-10-08 的实现、文档和验证；下面的命令已改为指向中文版仓库，但这些中文版安装路线尚未在本仓库逐项实测。Claude Code 的英文上游路线使用 Anthropic 官方市场 `claude-plugins-official`，不能用于安装中文版。
 
@@ -55,7 +55,7 @@ codex plugin marketplace add devcxl/mattpocock-skills-zh
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-按上游行为，Codex 默认在启动时自动更新。新版本仍需先合并本仓库的 `chore: version skills` 版本 PR。
+按上游行为，Codex 默认在启动时自动更新。新版本需等待本仓库版本同步工作流合并并打 tag。
 
 </canonical-block>
 

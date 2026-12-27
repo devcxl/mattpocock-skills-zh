@@ -3,7 +3,7 @@
 两条定时 workflow：
 
 - `.github/workflows/upstream-sync.yml`：每天北京时间 12:00 运行，检测上游 `main` 的新 commit，通过 `opencode github run` 翻译，校验后自动合并 PR。
-- `.github/workflows/upstream-release.yml`：每天北京时间 13:00 运行，检测上游新 tag；只有对应 commit 已被翻译同步覆盖后，才更新版本号、补写中文 CHANGELOG、打同名 tag。
+- `.github/workflows/upstream-release.yml`：每天北京时间 13:00 运行，检测上游新 tag；只有对应 commit 已被翻译同步覆盖后，才更新版本号和清单版本并打同名 tag。`CHANGELOG.md` 在翻译范围内，通常已由同步任务翻译，发布任务只在缺失版本段落时兜底补写。
 
 时间按 UTC 写在 cron 中：北京时间 12:00 对应 `0 4 * * *`，13:00 对应 `0 5 * * *`。
 

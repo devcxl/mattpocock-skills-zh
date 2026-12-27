@@ -13,7 +13,7 @@
 
 ## 可以修改的文件
 
-1. `.sync/manifest.json` 中 `translatable` 列出的路径（含新增、修改、删除、重命名）。
+1. `.sync/manifest.json` 中 `translatable` 列出的路径（含新增、修改、删除、重命名，包含上游变更时的 `CHANGELOG.md`）。
 2. `.claude-plugin/plugin.json` 中的 `skills` 数组，仅当上游新增、删除或改名了已推广技能时。不得改它的 `version`、`description` 或其他字段。
 3. `.github/upstream-sync.json`：把 `syncedCommit` 更新为 `manifest.targetCommit`。
 
@@ -21,7 +21,7 @@
 
 - `.github/upstream-policy.json`、`.github/workflows/**`、`.github/opencode/**`、`.github/actions/**`
 - `scripts/**`、`.agents/**`、`AGENTS.md`
-- `.changeset/**`、`CHANGELOG.md`
+- `.changeset/**`
 - `package.json`、`package-lock.json`、`.claude-plugin/marketplace.json`
 - 任何 `manifest.local` 或 `manifest.unknown` 列出的文件
 
@@ -31,6 +31,7 @@
 - 保留原有 Markdown 结构、标题层级、列表、表格、frontmatter 结构、代码块、命令、URL、文件路径、标识符、`name` 字段和相对链接目标。
 - 翻译面向人的字段和散文，包括 `SKILL.md` 的 `description`、`agents/openai.yaml` 的 `short_description`、脚本注释和文档正文。术语遵循 `GLOSSARY.md` 与文件现有译法。
 - 中文散文不要新增 em-dash（破折号）；保留代码块和命令中的原始字符。
+- `CHANGELOG.md`：保留上游的版本号标题和条目结构，把新增或修改的版本段落翻译为中文；`### Patch Changes` / `### Minor Changes` / `### Major Changes` 沿用本文件现有译法（`补丁变更` / `次要变更` / `主要变更`），保留 issue、PR、commit 链接和 `@username`，中文散文不新增 em-dash。只翻译上游本次变更涉及的段落，不改动已有其他版本段落。
 - 新增文件：完整翻译后放到对应中文路径。
 - 删除文件：删除对应中文文件；上游移除已推广技能时，按 `AGENTS.md` 与 `.agents/writing-docs.md` 的归档页规则处理对应 `docs/` 页面。
 - 重命名或移动文件：同步移动，并更新受影响的相对链接。

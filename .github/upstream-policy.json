@@ -7,7 +7,8 @@
     "README.md",
     "CONTRIBUTING.md",
     "SCOPE.md",
-    "GLOSSARY.md"
+    "GLOSSARY.md",
+    "CHANGELOG.md"
   ],
   "local": [
     ".agents/**",
@@ -17,7 +18,6 @@
   "ignore": [
     ".github/**",
     ".changeset/**",
-    "CHANGELOG.md",
     "package.json",
     "package-lock.json",
     ".claude-plugin/**"

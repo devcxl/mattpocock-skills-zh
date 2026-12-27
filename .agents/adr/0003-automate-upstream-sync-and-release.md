@@ -11,7 +11,7 @@
 - `.github/workflows/upstream-sync.yml` 每天北京时间 12:00（UTC 04:00）运行，也可手动触发。
 - `.github/upstream-sync.json` 记录已翻译到的上游 commit（初始为 `688f28b`，覆盖当时已完成的全部翻译）。
 - 测试前脚本按 `.github/upstream-policy.json` 把上游变更分为 `translate`、`local`、`unknown`；一次最多处理若干 commit 或翻译文件，超出则推进到更早的 commit，下一轮继续。
-- 已删除的 `.changeset` 不再同步；翻译范围外的本地维护文件只生成报告或 issue，不自动覆盖。
+- 已删除的 `.changeset` 不再同步；`CHANGELOG.md` 在翻译范围内，上游更新版本段落时由同步任务翻译；翻译范围外的本地维护文件只生成报告或 issue，不自动覆盖。
 - 翻译通过 `opencode github run` 执行。OpenCode v2 已移除 `github` 子命令，因此 workflow 固定安装 v1.19.6 并直接调用该命令，由 OpenCode 创建 `opencode/...` 分支与 PR。
 - 校验通过后自动 squash 合并 PR。校验包含 frontmatter、文件树对齐、禁止路径、状态游标、plugin 清单与版本一致性。
 - 存在打开的 OpenCode PR 时跳过，避免重复开 PR。
@@ -26,7 +26,7 @@
 ### 版本号重置
 
 - 当前版本从 `1.4.10` 重置为上游最新 tag `1.3.2`，之后跟随上游 tag。
-- `CHANGELOG.md` 是上游 `CHANGELOG.md` 的简体中文翻译版，后续版本由发布任务按上游 tag 翻译并插入到顶部；此前误建的 `CHANGELOG-legacy.md` 已删除。
+- `CHANGELOG.md` 是上游 `CHANGELOG.md` 的简体中文翻译版，处于翻译范围；后续上游更新由同步任务翻译，发布任务只在缺失版本段落时兜底补写。此前误建的 `CHANGELOG-legacy.md` 已删除。
 - 已自行发布的 `v1.3.3` 到 `v1.4.10` 占用上游未来版本号；用 `scripts/upstream/migrate-legacy-tags.sh --apply` 归档为 `archive/zh-<tag>` 后删除远端旧 tag。该操作需要人工执行。
 - 已安装 1.4.10 的客户端不会自动降级到 1.3.x，需要一次手动重装或强制刷新。
 

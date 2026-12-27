@@ -69,7 +69,6 @@ const headings = changelog.split("\n").filter((line) => /^##\s+/.test(line));
 if (headings.length === 0 || headings[0].trim() !== `## ${version}`) {
   fail(`CHANGELOG.md 顶部标题应为 "## ${version}"，实际为 ${headings[0] ?? "(无)"}`);
 }
-if (!changedPaths.includes("CHANGELOG.md")) fail("发布 PR 没有更新 CHANGELOG.md");
 
 if (failures.length > 0) {
   console.error(`::error::发布校验失败（${failures.length} 项）：`);

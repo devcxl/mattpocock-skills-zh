@@ -28,10 +28,10 @@ README 的中文版安装命令必须逐字复制自 [.agents/install-block.md](
 
 ## 上游同步与发版
 
-- 上游 commit 的同步与翻译由 `.github/workflows/upstream-sync.yml` 每天定时执行，版本发布由 `.github/workflows/upstream-release.yml` 每天定时执行。设计记录见 [ADR 0003](./.agents/adr/0003-automate-upstream-sync-and-release.md)。
+- 上游 commit 的同步与翻译由 `.github/workflows/translate-upstream.yml` 每天定时执行，版本发布由 `.github/workflows/sync-upstream-release.yml` 每天定时执行。设计记录见 [ADR 0003](./.agents/adr/0003-automate-upstream-sync-and-release.md)。
 - `.github/upstream-sync.json` 的 `syncedCommit` 是已翻译到的上游 commit，只能与对应翻译改动一起推进；`.github/upstream-policy.json` 定义翻译范围和本地维护范围。
 - 同步提示词和发布提示词分别在 `.github/opencode/sync-upstream.md` 与 `.github/opencode/release-upstream.md`。
-- 本仓库版本号严格跟随上游 release tag，不再使用 changesets 自增版本。发版只由 `upstream-release.yml` 更新版本号、CHANGELOG 并打同名 tag。
+- 本仓库版本号严格跟随上游 release tag，不再使用 changesets 自增版本。发版只由 `sync-upstream-release.yml` 更新版本号、CHANGELOG 并打同名 tag。
 - 上游同步脚本在 `scripts/upstream/`；OpenCode 固定使用 v1.19.6 执行 `opencode github run`，因为 OpenCode v2 移除了该子命令。
 
 ## Agent skills

@@ -8,7 +8,7 @@
 
 ### 同步翻译
 
-- `.github/workflows/upstream-sync.yml` 每天北京时间 12:00（UTC 04:00）运行，也可手动触发。
+- `.github/workflows/translate-upstream.yml` 每天北京时间 12:00（UTC 04:00）运行，也可手动触发。
 - `.github/upstream-sync.json` 记录已翻译到的上游 commit（初始为 `688f28b`，覆盖当时已完成的全部翻译）。
 - 测试前脚本按 `.github/upstream-policy.json` 把上游变更分为 `translate`、`local`、`unknown`；一次最多处理若干 commit 或翻译文件，超出则推进到更早的 commit，下一轮继续。
 - 已删除的 `.changeset` 不再同步；`CHANGELOG.md` 在翻译范围内，上游更新版本段落时由同步任务翻译；翻译范围外的本地维护文件只生成报告或 issue，不自动覆盖。
@@ -18,7 +18,7 @@
 
 ### 版本发布
 
-- `.github/workflows/upstream-release.yml` 每天北京时间 13:00（UTC 05:00）运行，也可手动触发。
+- `.github/workflows/sync-upstream-release.yml` 每天北京时间 13:00（UTC 05:00）运行，也可手动触发。
 - 只处理满足以下条件的上游 tag：本地还没有这个 tag，且 tag 对应 commit 已被 `syncedCommit` 覆盖。
 - 发布交易由 OpenCode 开 PR：把 `package.json` 改为上游版本号，运行 `scripts/sync-plugin-version.mjs` 同步 plugin 与 marketplace 清单，并翻译上游 CHANGELOG 对应段落，随后自动合并并打同名 tag。
 - 不再使用 changesets 自增版本；原有 changesets 配置、依赖与 `release.yml` 已移除。

@@ -1,7 +1,7 @@
-name: upstream-release
+name: Sync upstream release
 
 # 每天北京时间 13:00（UTC 05:00）检查上游新 tag。只有在对应 commit 已完成
-# 翻译同步后，才按上游版本号更新版本文件、补写中文 CHANGELOG 并打同名 tag。
+# 翻译同步后，才按上游版本号更新版本文件并打同名 tag。
 on:
   schedule:
     - cron: "0 5 * * *"
@@ -17,7 +17,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: upstream-release
+  group: sync-upstream-release
   cancel-in-progress: false
 
 jobs:

@@ -1,4 +1,4 @@
-name: sync-check
+name: Check upstream files
 
 # 文件级覆盖校验：对比 .github/upstream-sync.json 记录的 syncedCommit
 # 与当前分支的文件树，允许定时同步存在上游延迟，不会因上游新 commit 误报。

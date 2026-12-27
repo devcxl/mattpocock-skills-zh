@@ -1,4 +1,4 @@
-name: upstream-sync
+name: Translate upstream
 
 # 每天北京时间 12:00（UTC 04:00）检查上游 mattpocock/skills 的新 commit，
 # 用 OpenCode 翻译并在校验通过后自动合并；也可手动触发。
@@ -26,7 +26,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: upstream-sync
+  group: translate-upstream
   cancel-in-progress: false
 
 jobs:

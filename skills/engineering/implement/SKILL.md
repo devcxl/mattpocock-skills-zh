@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 如果用户传入 ticket 引用，先从 issue 跟踪器获取该 ticket（以及它的 spec，如果有），并在开始前说明标题。引用含糊时先询问。
 
-尽可能在预先约定的 seam 处调用 Skill 工具并传入 "tdd"。
+在改变行为之前，调用 Skill 工具并传入 "tdd"。
 
 定期运行类型检查，定期运行单个测试文件，最后运行一次完整测试套件。
 

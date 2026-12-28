@@ -13,7 +13,7 @@
 - **[setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md)**：为本仓库配置工程技能（issue 跟踪器、分类标签、领域文档布局）。每个仓库运行一次。
 - **[to-spec](./to-spec/SKILL.md)**：把当前对话变成一份 spec 并发布到 issue 跟踪器。
 - **[to-tickets](./to-tickets/SKILL.md)**：把任何计划、spec 或对话拆成一组示踪子弹式 ticket，每个都声明其阻塞边，无论是本地文件中的文本，还是真实跟踪器上的原生阻塞链接。
-- **[implement](./implement/SKILL.md)**：构建 spec 或一组 ticket 所描述的工作，在预先约定的接缝处驱动 `/tdd`，并在提交前用 `/code-review` 收尾。
+- **[implement](./implement/SKILL.md)**：构建 spec 或一组 ticket 所描述的工作，在改变行为之前驱动 `/tdd`，并在提交前用 `/code-review` 收尾。
 - **[implement-spec](./implement-spec/SKILL.md)**：在一条集成分支上实现整份 spec。把 ticket 当任务图推进，在可领取的前沿并行运行实施者子 agent 以获得最大并发，最后以 `/code-review` 收尾。
 - **[wayfinder](./wayfinder/SKILL.md)**：把一大块工作（超过一个 agent 会话能容纳的量）规划成 issue 跟踪器上一张由决策 ticket 组成的共享地图，逐个解决，直到通往目的地的道路清晰。
 - **[retro](./retro/SKILL.md)**：在一次会话之后，为编码 agent 的**环境**（导航、自动化检查、编码规范、引导文件、工具）提出改进建议，按严重程度排序。

@@ -33,7 +33,7 @@
 一次运行分五步，按顺序：
 
 1. 读 ticket 及其 spec（如果有），拆解出接缝。
-2. 在预先约定的接缝处驱动 [tdd](https://aihero.dev/skills-tdd)，一次一片红绿切片。
+2. 在改变行为之前驱动 [tdd](https://aihero.dev/skills-tdd)，它与你约定接缝，一次一片红绿切片。
 3. 频繁类型检查，过程中跑单个测试文件。
 4. 在最后跑一次完整测试套件。
 5. 跑 [code-review](https://aihero.dev/skills-code-review)，然后提交到当前分支。
